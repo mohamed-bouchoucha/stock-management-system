@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@style.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.newprojet.CommandeInterneController">
+
+    <!-- TOP: Header with Search and Buttons -->
+    <top>
+        <VBox>
+            <!-- Title of the Page -->
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Gestion des Commandes Internes" />
+
+            <!-- Actions and Filters -->
+            <HBox alignment="CENTER_LEFT">
+                <!-- Action Buttons -->
+                <Button onAction="#handleNew" text="Nouvelle" />
+                <Button onAction="#handleDetails" text="Détails" />
+                <Button onAction="#handleValider" text="Valider" />
+                <Button onAction="#handleAnnuler" text="Annuler" />
+
+                <!-- Nouveau bouton Export PDF -->
+                <Button onAction="#handleExportPDF" style="-fx-text-fill: fffffffff; -fx-font-weight: bold;" stylesheets="@style.css" text="Exporter PDF" textFill="WHITE" >
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20">
+                        <Image url="@pdf-icon.png"/>
+                    </ImageView>
+                </graphic>
+            </Button>
+                <Separator orientation="VERTICAL" />
+
+                <!-- Refresh Button -->
+                <Button onAction="#handleRefresh" text="Rafraîchir" />
+
+                <Separator orientation="VERTICAL" />
+
+                <!-- Search Area -->
+                <Label text="Rechercher:" />
+                <TextField fx:id="txtSearch" promptText="Entrez un terme de recherche" />
+                <ComboBox fx:id="cboEtat" promptText="État" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER: Table of Commandes -->
+    <center>
+        <TableView fx:id="tableCommandes" VBox.vgrow="ALWAYS">
+            <!-- Columns for the Table -->
+            <columns>
+                <TableColumn fx:id="colNumero" text="Numéro">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="numero" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colDate" text="Date">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="date" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colService" text="Service">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="service" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="collocal" text="NouvLocal">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="NouvLocal" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colEtat" text="État">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="etat" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colNbArticles" text="Nb Articles">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="nbArticles" />
+                    </cellValueFactory>
+                </TableColumn>
+            </columns>
+
+            <!-- Placeholder when no data is available -->
+            <placeholder>
+                <Label text="Aucune commande trouvée" />
+            </placeholder>
+        </TableView>
+    </center>
+
+    <!-- BOTTOM: Status Bar -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT">
+            <Label fx:id="lblStatus" text="0 commande(s)" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

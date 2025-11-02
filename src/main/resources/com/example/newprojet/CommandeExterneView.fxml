@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@style.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.newprojet.CommandeExterneController">
+
+    <top>
+        <VBox spacing="15" styleClass="header-container">
+            <Label styleClass="page-title" text="Gestion des Commandes Externes" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="toolbar">
+                <Button onAction="#handleNew" prefHeight="31.0" prefWidth="132.0" styleClass="btn-primary" text="Nouvelle" />
+                <Button onAction="#handleDetails" prefHeight="31.0" prefWidth="121.0" styleClass="btn-info" text="Détails" />
+                <Button onAction="#handleValider" prefHeight="31.0" prefWidth="124.0" styleClass="btn-success" text="Valider" />
+                <Button onAction="#handleReceptionner" prefHeight="31.0" prefWidth="144.0" styleClass="btn-success" text="Réceptionner" />
+                <Button onAction="#handleAnnuler" prefHeight="31.0" prefWidth="158.0" styleClass="btn-danger" text="Annuler" />
+
+                <!-- Nouveau bouton PDF -->
+                <Button onAction="#handleExportPDF" prefHeight="31.0" styleClass="btn-pdf" text="Exporter PDF">
+                    <graphic>
+                        <ImageView fitHeight="20" fitWidth="20">
+                            <Image url="@pdf-icon.png"/>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Separator orientation="VERTICAL" styleClass="toolbar-separator" />
+
+                <Button onAction="#handleRefresh" prefHeight="31.0" prefWidth="148.0" styleClass="btn-secondary" text="Rafraîchir" />
+
+                <Separator orientation="VERTICAL" styleClass="toolbar-separator" />
+
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Label styleClass="filter-label" text="Rechercher:" />
+                    <TextField fx:id="txtSearch" promptText="Entrez un terme de recherche" styleClass="search-field" />
+                    <ComboBox fx:id="cboEtat" promptText="État" styleClass="filter-combo" />
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableCommandes" prefHeight="422.0" prefWidth="629.0" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="colNumero" styleClass="table-column" text="Numéro" />
+                <TableColumn fx:id="colDate" styleClass="table-column" text="Date" />
+                <TableColumn fx:id="colFournisseur" styleClass="table-column" text="Fournisseur" />
+                <TableColumn fx:id="colEtat" styleClass="table-column" text="État" />
+                <TableColumn fx:id="colNbArticles" styleClass="table-column" text="Nb Articles" />
+                <TableColumn fx:id="colTotal" styleClass="table-column" text="Total" />
+            </columns>
+            <placeholder>
+                <Label styleClass="table-placeholder" text="Aucune commande trouvée" />
+            </placeholder>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar">
+            <Label fx:id="lblStatus" styleClass="status-label" text="0 commande(s)" />
+        </HBox>
+    </bottom>
+</BorderPane>

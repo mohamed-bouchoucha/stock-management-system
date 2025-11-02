@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<AnchorPane prefHeight="600.0" prefWidth="900.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.newprojet.InventaireController">
+
+    <children>
+        <BorderPane layoutX="14.0" layoutY="14.0" styleClass="main-container" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <top>
+                <VBox spacing="12" styleClass="main-header">
+                    <padding>
+                        <Insets bottom="15" left="15" right="15" top="15" />
+                    </padding>
+
+                    <Label styleClass="page-title" text="Gestion des Inventaires" />
+
+                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="filter-bar">
+                        <Label styleClass="filter-label" text="Filtrer par:" />
+                        <ComboBox fx:id="cmbFiltreEtat" promptText="État" styleClass="filter-combo" />
+                        <Label styleClass="filter-label" text="Local:" />
+                        <ComboBox fx:id="cmbFiltreLocal" promptText="Local" styleClass="filter-combo" />
+                        <Label styleClass="filter-label" text="Période:" />
+                        <DatePicker fx:id="dateDebut" promptText="Date début" styleClass="date-filter" />
+                        <DatePicker fx:id="dateFin" promptText="Date fin" styleClass="date-filter" />
+                        <Button fx:id="btnFiltrer" onAction="#handleFiltrer" styleClass="btn-primary" text="Filtrer" />
+                        <Button fx:id="btnReinitialiser" onAction="#handleReinitialiser" styleClass="btn-secondary" text="Réinitialiser" />
+                    </HBox>
+                </VBox>
+            </top>
+
+            <center>
+                <SplitPane dividerPositions="0.6" styleClass="main-split-pane">
+                    <items>
+                        <AnchorPane minWidth="300">
+                            <BorderPane styleClass="table-section">
+                                <center>
+                                    <TableView fx:id="tableInventaires" styleClass="modern-table">
+                                        <columns>
+                                            <TableColumn fx:id="colReference" text="Référence" />
+                                            <TableColumn fx:id="colDate" text="Date" />
+                                            <TableColumn fx:id="colLocal" text="Local" />
+                                            <TableColumn fx:id="colResponsable" text="Responsable" />
+                                            <TableColumn fx:id="colEtat" text="État" />
+                                        </columns>
+                                    </TableView>
+                                </center>
+                                <bottom>
+                                    <HBox spacing="10" styleClass="button-bar">
+                                        <Button fx:id="btnNouveau" onAction="#handleNouveau" styleClass="btn-success" text="Nouveau" />
+                                        <Button fx:id="btnModifier" onAction="#handleModifier" styleClass="btn-info" text="Modifier" />
+                                        <Button fx:id="btnSupprimer" onAction="#handleSupprimer" styleClass="btn-danger" text="Supprimer" />
+                                        <Button fx:id="btnValider" onAction="#handleValider" styleClass="btn-primary" text="Valider l'inventaire" />
+                                        <Button fx:id="btnImprimer" text="Exporter PDF" onAction="#exporterInventairePDF">
+                                        <graphic>
+                                            <ImageView fitHeight="20" fitWidth="20">
+                                                <Image url="@pdf-icon.png"/>
+                                            </ImageView>
+                                        </graphic>
+                                        </Button>
+                                    </HBox>
+                                </bottom>
+                            </BorderPane>
+                        </AnchorPane>
+
+                        <AnchorPane minWidth="300">
+                            <TabPane styleClass="detail-tabs">
+                                <tabs>
+                                    <Tab styleClass="detail-tab" text="Détails">
+                                        <content>
+                                            <VBox spacing="12" styleClass="form-container">
+                                                <GridPane hgap="10" styleClass="form-grid" vgap="12">
+                                                    <columnConstraints>
+                                                        <ColumnConstraints prefWidth="120" />
+                                                        <ColumnConstraints prefWidth="200" />
+                                                    </columnConstraints>
+                                                    <children>
+                                                        <Label styleClass="form-label" text="Référence:" />
+                                                        <TextField fx:id="txtReference" GridPane.columnIndex="1" />
+                                                        <Label styleClass="form-label" text="Date:" GridPane.rowIndex="1" />
+                                                        <DatePicker fx:id="dateInventaire" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                        <Label styleClass="form-label" text="Local:" GridPane.rowIndex="2" />
+                                                        <ComboBox fx:id="cmbLocal" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                        <Label styleClass="form-label" text="Responsable:" GridPane.rowIndex="3" />
+                                                        <TextField fx:id="txtResponsable" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                        <Label styleClass="form-label" text="État:" GridPane.rowIndex="4" />
+                                                        <ComboBox fx:id="cmbEtat" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                                    </children>
+                                       <rowConstraints>
+                                          <RowConstraints />
+                                          <RowConstraints />
+                                          <RowConstraints />
+                                          <RowConstraints />
+                                          <RowConstraints />
+                                       </rowConstraints>
+                                                </GridPane>
+
+                                                <Separator styleClass="form-separator" />
+
+                                                <Label styleClass="section-subtitle" text="Description:" />
+                                                <TextField fx:id="txtDescription" styleClass="full-width-input" />
+
+                                                <HBox spacing="10" styleClass="form-button-bar">
+                                                    <Button fx:id="btnEnregistrer" onAction="#handleEnregistrer" styleClass="btn-success" text="Enregistrer" />
+                                                    <Button fx:id="btnAnnuler" onAction="#handleAnnuler" styleClass="btn-secondary" text="Annuler" />
+                                                </HBox>
+                                            </VBox>
+                                        </content>
+                                    </Tab>
+
+                                    <Tab styleClass="detail-tab" text="Lignes d'inventaire">
+                                        <content>
+                                            <BorderPane styleClass="table-section">
+                                                <center>
+                                                    <TableView fx:id="tableLignes" styleClass="modern-table">
+                                                        <columns>
+                                                            <TableColumn fx:id="colArticle" text="Article" />
+                                                            <TableColumn fx:id="colTheorique" text="Qté Théorique" />
+                                                            <TableColumn fx:id="colReelle" text="Qté Réelle" />
+                                                            <TableColumn fx:id="colEcart" text="Écart" />
+                                                        </columns>
+                                                    </TableView>
+                                                </center>
+                                                <top>
+                                                    <HBox spacing="10" styleClass="button-bar">
+                                                        <Button fx:id="btnAjouterLigne" onAction="#handleAjouterLigne" styleClass="btn-info" text="Ajouter" />
+                                                        <Button fx:id="btnModifierLigne" onAction="#handleModifierLigne" styleClass="btn-info" text="Modifier" />
+                                                        <Button fx:id="btnSupprimerLigne" onAction="#handleSupprimerLigne" styleClass="btn-danger" text="Supprimer" />
+                                                        <Button fx:id="btnGenererLignes" onAction="#handleGenererLignes" styleClass="btn-primary" text="Générer lignes" />
+                                                    </HBox>
+                                                </top>
+                                            </BorderPane>
+                                        </content>
+                                    </Tab>
+                                </tabs>
+                            </TabPane>
+                        </AnchorPane>
+                    </items>
+                </SplitPane>
+            </center>
+
+            <bottom>
+                <HBox alignment="CENTER_RIGHT" styleClass="status-bar">
+                    <Button fx:id="btnFermer" onAction="#handleFermer" styleClass="btn-neutral" text="Fermer" />
+                </HBox>
+            </bottom>
+        </BorderPane>
+    </children>
+</AnchorPane>

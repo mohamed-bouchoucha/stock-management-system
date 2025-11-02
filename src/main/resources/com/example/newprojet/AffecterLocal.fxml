@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.newprojet.AffecterLocalDialogController"
+      spacing="10" alignment="CENTER"
+      style="-fx-padding: 10; -fx-background-color: #f0f0f0;">
+
+    <GridPane vgap="10" hgap="5">
+        <Label text="Article sélectionné:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="lblArticle" GridPane.columnIndex="1" GridPane.rowIndex="0"
+               style="-fx-font-weight: bold; -fx-text-fill: #2a2a2a;"/>
+
+        <Label text="Local de stockage:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cboLocal" promptText="Sélectionner un local"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"
+                  prefWidth="200"/>
+
+        <Label text="Quantité à affecter:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Spinner fx:id="spnQuantite" editable="true"
+                 GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="btnCancel" text="Annuler"
+                onAction="#handleCancel"
+                style="-fx-background-color: #d9534f; -fx-text-fill: white;"/>
+
+        <Button fx:id="btnOK" text="OK"
+                onAction="#handleOK"
+                style="-fx-background-color: #5cb85c; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

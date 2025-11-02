@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane prefHeight="400" prefWidth="600" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.newprojet.LoginController">
+
+    <StackPane prefHeight="400" prefWidth="600">
+        <!-- Arrière-plan -->
+        <Rectangle arcHeight="20" arcWidth="20" style="-fx-fill: linear-gradient(to bottom right, #3498db, #2c3e50);">
+            <effect>
+                <DropShadow color="rgba(0,0,0,0.25)" radius="15" />
+            </effect>
+        </Rectangle>
+
+        <!-- Carte de connexion -->
+        <VBox alignment="CENTER" spacing="25" styleClass="login-card" stylesheets="@style.css">
+            <!-- En-tête -->
+            <HBox alignment="CENTER" spacing="15">
+                <ImageView fx:id="shieldIcon" fitHeight="32" fitWidth="32">
+               <image>
+                  <Image url="@shield-icon.png" />
+               </image></ImageView>
+                <Label styleClass="login-title" stylesheets="@style.css" text="Connexion Sécurisée" />
+            </HBox>
+
+            <!-- Formulaire -->
+            <VBox prefWidth="300" spacing="20">
+                <!-- Champ Utilisateur -->
+                <HBox alignment="CENTER_LEFT" spacing="10" stylesheets="@style.css">
+                    <ImageView fx:id="userIcon" fitHeight="20" fitWidth="20.0">
+                  <image>
+                     <Image url="@email-icon.png" />
+                  </image></ImageView>
+                    <TextField fx:id="usernameField" promptText="Email ou nom d'utilisateur" styleClass="modern-input" stylesheets="@style.css" />
+                </HBox>
+
+                <!-- Champ Mot de passe -->
+                <HBox alignment="CENTER_LEFT" spacing="10" stylesheets="@style.css">
+                    <ImageView fx:id="lockIcon" fitHeight="20" fitWidth="20">
+                  <image>
+                     <Image url="@key-icon.png" />
+                  </image></ImageView>
+                    <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="modern-input" stylesheets="@style.css" />
+                </HBox>
+
+                <!-- Options -->
+                <HBox alignment="CENTER_LEFT" spacing="20">
+                    <CheckBox styleClass="remember-checkbox">
+                        <graphic>
+                            <ImageView fx:id="checkIcon" fitHeight="16" fitWidth="16">
+                        <image>
+                           <Image url="@check-icon.png" />
+                        </image></ImageView>
+                        </graphic>
+                    </CheckBox>
+                    <Hyperlink styleClass="forgot-link" text="Mot de passe oublié ?">
+                        <graphic>
+                            <ImageView fx:id="linkIcon" fitHeight="16" fitWidth="16">
+                        <image>
+                           <Image url="@arrow-right-icon.png" />
+                        </image></ImageView>
+                        </graphic>
+                    </Hyperlink>
+                </HBox>
+            </VBox>
+
+            <!-- Bouton de connexion -->
+            <Button onAction="#handleLogin" styleClass="login-button" stylesheets="@style.css" text="SE CONNECTER">
+                <graphic>
+                    <ImageView fx:id="arrowRightIcon" fitHeight="20" fitWidth="20">
+                  <image>
+                     <Image url="@login-arrow.png" />
+                  </image></ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Message d'erreur -->
+            <Label fx:id="errorLabel" styleClass="error-message">
+                <graphic>
+                    <ImageView fx:id="errorIcon" fitHeight="16" fitWidth="16" />
+                </graphic>
+            </Label>
+        </VBox>
+    </StackPane>
+</AnchorPane>

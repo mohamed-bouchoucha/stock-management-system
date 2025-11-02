@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.newprojet.CommandeInterneEditDialogController"
+            prefHeight="400.0" prefWidth="500.0">
+    <children>
+        <GridPane layoutX="30.0" layoutY="28.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="250.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <Label text="Numéro:" />
+                <TextField fx:id="txtNumero" GridPane.columnIndex="1" />
+
+                <Label text="Date:" GridPane.rowIndex="1" />
+                <DatePicker fx:id="datePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Service:" GridPane.rowIndex="2" />
+                <ComboBox fx:id="cboService" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Local:" GridPane.rowIndex="3" />
+                <ComboBox fx:id="cboLocal"
+                          promptText="Sélectionnez un local..."
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="3" />
+
+                <Label text="Commentaire:" GridPane.rowIndex="4" />
+                <TextArea fx:id="txtCommentaire"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="4"
+                          GridPane.rowSpan="2"/> <!-- Span 2 rows -->
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+        </GridPane>
+
+        <HBox layoutX="197.1875" layoutY="241.0" spacing="5.0" AnchorPane.bottomAnchor="10.0" AnchorPane.rightAnchor="10.0">
+            <children>
+                <Button layoutX="197.1875" layoutY="241.0" mnemonicParsing="false" onAction="#handleOk" text="OK" />
+                <Button layoutX="249.375" layoutY="241.0" mnemonicParsing="false" onAction="#handleCancel" text="Annuler" />
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

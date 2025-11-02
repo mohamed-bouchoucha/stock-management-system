@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.newprojet.LocalStockageController"
+            prefHeight="600.0" prefWidth="800.0"
+            stylesheets="@style.css">
+
+    <top>
+        <VBox spacing="12" styleClass="main-header">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Gestion des Locaux de Stockage" styleClass="page-title"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                <Button styleClass="btn-success" text="Nouveau" onAction="#handleNew"/>
+                <Button styleClass="btn-info" text="Modifier" onAction="#handleEdit"/>
+                <Button styleClass="btn-danger" text="Supprimer" onAction="#handleDelete"/>
+
+                <Separator orientation="VERTICAL" styleClass="toolbar-separator"/>
+
+                <Button styleClass="btn-secondary" text="Rafraîchir" onAction="#handleRefresh"/>
+
+                <Separator orientation="VERTICAL" styleClass="toolbar-separator"/>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Rechercher:" styleClass="filter-label"/>
+                    <TextField fx:id="txtSearch" styleClass="modern-search" promptText="Entrez un terme de recherche"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableLocaux" styleClass="modern-table">
+            <columns>
+                <TableColumn fx:id="colCode" text="Code" styleClass="table-column"/>
+                <TableColumn fx:id="colNom" text="Nom" styleClass="table-column"/>
+                <TableColumn fx:id="colType" text="Type" styleClass="table-column"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucun local de stockage trouvé" styleClass="empty-table-message"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" styleClass="status-bar">
+            <Label fx:id="lblStatus" text="0 local(s) de stockage" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>

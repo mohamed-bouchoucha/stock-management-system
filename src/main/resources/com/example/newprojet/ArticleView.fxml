@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" stylesheets="@style.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="com.example.newprojet.ArticleController">
+
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="80.0" styleClass="header">
+         <Label styleClass="page-title" text="Gestion des Articles">
+            <HBox.margin><Insets left="25.0" /></HBox.margin>
+         </Label>
+         <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+            <TextField fx:id="txtRecherche" promptText="Rechercher..." styleClass="search-field" />
+            <Button onAction="#handleRechercher" styleClass="btn-primary" text="Rechercher" />
+         </HBox>
+      </HBox>
+   </top>
+
+   <center>
+      <HBox spacing="20" styleClass="main-container">
+         <!-- Tableau des articles -->
+         <VBox styleClass="table-container">
+            <TableView fx:id="tableArticles" styleClass="data-table">
+               <columns>
+                  <TableColumn fx:id="colReference" text="Référence" />
+                  <TableColumn fx:id="colDesignation" text="Désignation" />
+                  <TableColumn fx:id="colCategorie" text="Catégorie" />
+                  <TableColumn fx:id="colPrix" text="Prix" />
+                  <TableColumn fx:id="colQuantite" text="Quantité" />
+                  <TableColumn fx:id="colStockMin" text="Stock Min" />
+                  <TableColumn fx:id="colDatePeremption" text="Date Peremption" />
+               </columns>
+            </TableView>
+            <!-- Replace the existing Pane with this GridPane -->
+            <!-- ... Autres parties inchangées ... -->
+
+            <!-- Remplacez le GridPane des mouvements par ceci : -->
+            <GridPane styleClass="mouvement-controls">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="100" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="100" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+                  <RowConstraints vgrow="SOMETIMES" />
+               </rowConstraints>
+
+               <!-- Row 0: Nouveau Mouvement Button -->
+               <Button text="+MOUVEMENT" onAction="#handleNouveauMouvement" GridPane.columnSpan="2"
+                       styleClass="btn-primary" GridPane.rowIndex="0" />
+
+               <!-- Row 1: Quantity and Date Inputs -->
+               <TextField fx:id="txtQuantiteMouvement" promptText="Quantité" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+               <DatePicker fx:id="dateMouvement" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+               <!-- Row 2: Type ComboBox -->
+               <ComboBox fx:id="cboTypeMouvement" promptText="Type" GridPane.rowIndex="2" GridPane.columnSpan="2" >
+                  <items>
+                     <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Entrée" />
+                        <String fx:value="Sortie" />
+                     </FXCollections>
+                  </items>
+               </ComboBox>
+
+               <!-- Nouveau Row 3: Champ Motif -->
+               <TextField fx:id="txtMotifMouvement" promptText="Motif..." GridPane.rowIndex="3" GridPane.columnSpan="2" />
+
+               <!-- Row 4: Action Buttons -->
+               <HBox spacing="10" GridPane.rowIndex="4" GridPane.columnSpan="2" alignment="CENTER_RIGHT">
+                  <Button text="Entrée" onAction="#handleEntreeStock" styleClass="btn-info" />
+                  <Button text="Sortie" onAction="#handleSortieStock" styleClass="btn-info" />
+                  <Button text="Valider" onAction="#handleValiderMouvement" styleClass="btn-success" />
+                  <Button text="Delete" onAction="#handleDeleteMouvement" styleClass="btn-danger" />
+               </HBox>
+            </GridPane>
+
+            <!-- ... Suite du code inchangé ... -->
+         </VBox>
+
+         <!-- Formulaire et mouvements -->
+         <VBox spacing="15" styleClass="form-section">
+            <!-- Formulaire -->
+            <VBox styleClass="form-container">
+               <Label styleClass="section-title" text="Détails de l'article" />
+               <GridPane hgap="10" vgap="12">
+                  <Label styleClass="form-label" text="Référence:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <TextField fx:id="txtReference" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                  <Label styleClass="form-label" text="Désignation:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtDesignation" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                  <Label styleClass="form-label" text="Catégorie:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <ComboBox fx:id="cboCategorie" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                  <Label styleClass="form-label" text="Prix:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                  <TextField fx:id="txtPrix" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                  <Label styleClass="form-label" text="Quantité:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                  <TextField fx:id="txtQuantite" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                  <Label styleClass="form-label" text="Stock minimal:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                  <TextField fx:id="txtStockMin" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                  <Label styleClass="form-label" text="Date péremption:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                  <DatePicker fx:id="datePeremption" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+
+                  <HBox spacing="20" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                     <CheckBox fx:id="chkConsommable" styleClass="form-checkbox" text="Consommable" />
+                     <CheckBox fx:id="chkCritique" styleClass="form-checkbox" text="Critique" />
+                  </HBox>
+                  <columnConstraints>
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                  </columnConstraints>
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+               </GridPane>
+            </VBox>
+
+            <!-- Boutons -->
+            <HBox spacing="15" styleClass="button-bar">
+               <Button onAction="#handleNouveau" styleClass="btn-secondary" text="Nouveau" />
+               <Button onAction="#handleEnregistrer" styleClass="btn-success" text="Enregistrer" />
+               <Button onAction="#handleSupprimer" styleClass="btn-danger" text="Supprimer" />
+               <Button onAction="#handleAffecterLocal" styleClass="btn-info" text="Affecter Local" />
+            </HBox>
+
+            <!-- Mouvements de stock -->
+            <VBox styleClass="table-container">
+               <Label styleClass="section-title" text="Mouvements de stock" />
+               <TableView fx:id="tableMouvements" styleClass="data-table">
+                  <columns>
+                     <TableColumn fx:id="colTypeMvt" text="Type" />
+                     <TableColumn fx:id="colQuantiteMvt" text="Quantité" />
+                     <TableColumn fx:id="colMotif" text="Motif" />
+                     <TableColumn fx:id="colDate" text="Date" />
+                     <TableColumn fx:id="colUtilisateur" text="Utilisateur" />
+                  </columns>
+               </TableView>
+            </VBox>
+         </VBox>
+      </HBox>
+   </center>
+</BorderPane>

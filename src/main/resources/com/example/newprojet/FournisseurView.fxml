@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.newprojet.FournisseurController"
+            prefHeight="600.0" prefWidth="800.0"
+            stylesheets="@style.css">
+
+    <top>
+        <VBox spacing="12" styleClass="main-header">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Gestion des Fournisseurs" styleClass="page-title"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                <Button styleClass="btn-success" text="Nouveau" onAction="#handleNew"/>
+                <Button styleClass="btn-info" text="Modifier" onAction="#handleEdit"/>
+                <Button styleClass="btn-danger" text="Supprimer" onAction="#handleDelete"/>
+
+                <Separator orientation="VERTICAL" styleClass="vertical-separator"/>
+
+                <Button styleClass="btn-secondary" text="Rafraîchir" onAction="#handleRefresh"/>
+
+                <Separator orientation="VERTICAL" styleClass="vertical-separator"/>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Rechercher:" styleClass="filter-label"/>
+                    <TextField fx:id="txtSearch" styleClass="modern-search" promptText="Entrez un terme de recherche"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableFournisseurs" styleClass="modern-table">
+            <columns>
+                <TableColumn fx:id="colCode" text="Code" styleClass="table-header"/>
+                <TableColumn fx:id="colNom" text="Nom" styleClass="table-header"/>
+                <TableColumn fx:id="colTelephone" text="Téléphone" styleClass="table-header"/>
+                <TableColumn fx:id="colEmail" text="Email" styleClass="table-header"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucun fournisseur trouvé" styleClass="empty-table-message"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" styleClass="status-bar">
+            <padding>
+                <Insets top="12" right="15" bottom="12" left="15"/>
+            </padding>
+            <Label fx:id="lblStatus" text="0 fournisseur(s)" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>
