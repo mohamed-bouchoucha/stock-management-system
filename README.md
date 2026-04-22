@@ -26,5 +26,5 @@ This project was developed as part of an academic program at ISIMM.
 
 ### 1️⃣ Clone the repository
 ```bash
-git clone https://github.com/USERNAME/stock-management-system-javafx.git
+git clone https://github.com/mohamed-bouchoucha/stock-management-system-javafx.git
 cd stock-management-system-javafx
